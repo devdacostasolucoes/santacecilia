@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* O Tailwind v4 detecta as classes automaticamente; estas linhas garantem o essencial. */
+@source '../js';
+@source '../views';
+
+@theme {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+    /* Paleta tirada do logótipo: verde-floresta, verde-folha, sol (amarelo/laranja) e azul */
+    --color-cream: #fbf7f1;
+    --color-sand: #f2eadd;
+    --color-mint: #e2f2ed;
+    --color-line: #e3dacb;
+    --color-ink: #14302e;
+    --color-muted: #4f6663;
+    --color-forest: #0a3b38;
+    --color-forest-2: #0f4f4a;
+    --color-teal: #02796a;
+    --color-teal-d: #025e52;
+    --color-leaf: #5cb885;
+    --color-sun: #f9b233;
+    --color-ember: #ed6f24;
+    --color-sky: #1d9fd6;
+    --color-ocean: #007db5;
+    --color-wa: #128c4a;
+    --color-danger: #c8372d;
+
+    --shadow-soft: 0 18px 40px -18px rgb(10 59 56 / 0.35);
+}
+
+html {
+    font-size: calc(100% * var(--fs, 1));
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-sun);
+    color: var(--color-forest);
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+}
+.skip-link:focus {
+    left: 0;
+}
+
+/* Linha de pulsação do hero */
+.pulse-line path {
+    fill: none;
+    stroke: var(--color-sun);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 8px rgb(249 178 51 / 0.7));
+    animation: pulse-draw 5s ease-in-out infinite;
+}
+
+@keyframes pulse-draw {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 1;
+    }
+    55%,
+    85% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.fade-up {
+    animation: fade-up 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .pulse-line path {
+        stroke-dashoffset: 0;
+    }
+}

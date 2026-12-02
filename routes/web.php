@@ -1,21 +1,40 @@
 <?php
 
-use Inertia\Inertia;
+use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PhotoController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+/* Site público (URLs iguais às de resources/js/lib/routes.ts) */
+Route::get('/', HomeController::class)->name('home');
+Route::get('/galeria', GalleryController::class)->name('gallery');
+Route::get('/noticias', [NewsController::class, 'index'])->name('news');
+Route::get('/noticias/{slug}', [NewsController::class, 'show'])->name('news.show');
 
-Route::get('/', function () {
-    return Inertia::render('Home', [
-        'appName' => config('app.name'),
-    ]);
+/* Autenticação */
+Route::middleware('guest')->group(function () {
+    Route::get('/entrar', [LoginController::class, 'create'])->name('login');
+    Route::post('/entrar', [LoginController::class, 'store'])->middleware('throttle:6,1');
+});
+Route::post('/sair', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+/* Administração: perfis admin e comercial */
+Route::middleware(['auth', 'role:admin,comercial'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', DashboardController::class)->name('dashboard');
+
+    Route::get('galeria', [PhotoController::class, 'index'])->name('gallery');
+    Route::post('galeria', [PhotoController::class, 'store']);
+    Route::put('galeria/{photo}', [PhotoController::class, 'update']);
+    Route::delete('galeria/{photo}', [PhotoController::class, 'destroy']);
+
+    Route::get('noticias', [ArticleController::class, 'index'])->name('news');
+    Route::get('noticias/criar', [ArticleController::class, 'create']);
+    Route::post('noticias', [ArticleController::class, 'store']);
+    Route::get('noticias/{article}/editar', [ArticleController::class, 'edit']);
+    Route::put('noticias/{article}', [ArticleController::class, 'update']);
+    Route::delete('noticias/{article}', [ArticleController::class, 'destroy']);
 });

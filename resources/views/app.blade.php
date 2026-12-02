@@ -1,13 +1,13 @@
-//resources/views/app.blade.php
-<html>
+<!DOCTYPE html>
+<html lang="pt-PT">
     <head>
-        <meta charset="utf-8" />
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         @viteReactRefresh
-        @vite('resources/js/app.jsx')
-        <x-inertia::head />
+        @vite(['resources/css/app.css', 'resources/js/app.tsx'])
+        @inertiaHead
     </head>
-    <body>
-        <x-inertia::app />
+    <body class="antialiased">
+        @inertia
     </body>
 </html>
