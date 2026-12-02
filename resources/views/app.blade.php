@@ -1,3 +1,4 @@
+//resources/views/app.blade.php
 <html>
     <head>
         <meta charset="utf-8" />

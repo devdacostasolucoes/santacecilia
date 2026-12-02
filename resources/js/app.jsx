@@ -1,3 +1,4 @@
+//resources/js/app.jsx
 import { createInertiaApp } from '@inertiajs/react'
 import { createRoot } from 'react-dom/client'
 import '../css/app.css'

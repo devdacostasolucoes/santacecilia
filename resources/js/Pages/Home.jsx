@@ -1,3 +1,4 @@
+//resources/js/Pages/Home.jsx
 import React from 'react';
 import { Head } from '@inertiajs/react';
 import { PublicLayout } from '../Layouts';
