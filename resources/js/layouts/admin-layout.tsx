@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ExternalLink, Images, LayoutDashboard, LogOut, Menu, Newspaper, X, type LucideIcon } from 'lucide-react';
+import { ExternalLink, Images, LayoutDashboard, LogOut, Menu, Newspaper, UserCog, Users, X, type LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { FlashMessage } from '@/components/admin/flash-message';
 import { Logo } from '@/components/brand/logo';
@@ -9,10 +9,11 @@ import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { SharedProps } from '@/types';
 
-const items: Array<{ label: string; href: string; icon: LucideIcon; exact?: boolean }> = [
+const items: Array<{ label: string; href: string; icon: LucideIcon; exact?: boolean; adminOnly?: boolean }> = [
     { label: 'Painel', href: routes.admin.dashboard, icon: LayoutDashboard, exact: true },
     { label: 'Galeria', href: routes.admin.gallery, icon: Images },
     { label: 'Notícias', href: routes.admin.news, icon: Newspaper },
+    { label: 'Utilizadores', href: routes.admin.users, icon: Users, adminOnly: true },
 ];
 
 const roleLabel = { admin: 'Administrador', comercial: 'Comercial' } as const;
@@ -29,7 +30,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </AppLink>
 
             <nav aria-label="Administração" className="grid gap-1">
-                {items.map((item) => (
+                {items.filter((item) => !item.adminOnly || user?.role === 'admin').map((item) => (
                     <AppLink
                         key={item.href}
                         href={item.href}
@@ -52,7 +53,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     <Badge tone="amber" className="mt-2">
                         {roleLabel[user.role]}
                     </Badge>
-                    <button type="button" onClick={() => router.post(routes.logout)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 py-2.5 text-sm font-bold hover:bg-white/10">
+                    <AppLink href={routes.admin.account} onClick={onNavigate} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2 text-sm font-bold text-white/80 hover:bg-white/10">
+                        <UserCog className="size-4" aria-hidden /> A minha conta
+                    </AppLink>
+                    <button type="button" onClick={() => router.post(routes.logout)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 py-2.5 text-sm font-bold hover:bg-white/10">
                         <LogOut className="size-4" aria-hidden /> Terminar sessão
                     </button>
                 </div>

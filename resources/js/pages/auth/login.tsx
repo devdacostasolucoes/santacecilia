@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import { ArrowLeft, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Logo } from '@/components/brand/logo';
@@ -6,10 +6,12 @@ import { AppLink } from '@/components/ui/app-link';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, TextInput } from '@/components/ui/field';
 import { routes } from '@/lib/routes';
+import type { SharedProps } from '@/types';
 
 export default function Login() {
     const { data, setData, post, processing, errors } = useForm({ email: '', password: '', remember: false });
     const [show, setShow] = useState(false);
+    const { flash } = usePage<SharedProps>().props;
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
@@ -41,6 +43,11 @@ export default function Login() {
                         <h2 className="text-3xl font-bold">Entrar</h2>
                         <p className="mt-2 text-muted">Use o email e a palavra-passe que lhe foram atribuídos.</p>
 
+                        {(flash.error || flash.success) && (
+                            <p role="status" className={`mt-6 rounded-xl px-4 py-3 font-bold ${flash.error ? 'bg-[#f6dedb] text-danger' : 'bg-mint text-teal-d'}`}>
+                                {flash.error || flash.success}
+                            </p>
+                        )}
                         <form onSubmit={submit} className="mt-8 grid gap-5" noValidate>
                             <Field label="Email" error={errors.email}>
                                 {(id) => <TextInput id={id} type="email" autoComplete="username" autoFocus value={data.email} invalid={!!errors.email} onChange={(e) => setData('email', e.target.value)} />}

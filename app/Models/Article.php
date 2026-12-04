@@ -60,7 +60,7 @@ class Article extends Model
             'title' => $this->title,
             'excerpt' => $this->excerpt,
             'category' => $this->category,
-            'cover_url' => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
+            'cover_url' => $this->cover_path ? '/storage/'.ltrim($this->cover_path, '/') : null,
             'state' => $this->state,
             'published_at' => $this->published_at?->toIso8601String(),
             'featured' => $this->featured,

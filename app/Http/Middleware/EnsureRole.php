@@ -17,6 +17,15 @@ class EnsureRole
             return redirect()->route('login');
         }
 
+        // Conta desactivada a meio da sessão: sai imediatamente.
+        if (! $user->active) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->with('error', 'A sua conta está desactivada.');
+        }
+
         abort_unless(in_array($user->role, $roles, true), 403);
 
         return $next($request);

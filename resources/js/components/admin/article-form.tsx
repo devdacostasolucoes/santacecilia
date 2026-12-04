@@ -1,9 +1,11 @@
 import { useForm } from '@inertiajs/react';
-import { CalendarClock, Save, Send } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarClock, Save, Send, Zap } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, TextArea, TextInput } from '@/components/ui/field';
 import { previewState, toLocalInput } from '@/lib/format';
+import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { Article } from '@/types';
 import { ImageDropzone } from './image-dropzone';
@@ -37,15 +39,22 @@ export function ArticleForm({ article, categories }: { article: Article | null; 
         ...(article ? { _method: 'put' as const } : {}),
     });
     const { data, setData, errors, processing } = form;
+    // "Publicar agora" ou "Agendar": escolha explícita, em vez de depender de a data estar preenchida.
+    const wasLive = article !== null && article.state !== 'draft';
+    const [mode, setMode] = useState<'now' | 'schedule'>(article?.state === 'scheduled' ? 'schedule' : 'now');
 
     const save = (status: 'draft' | 'published') => {
-        form.transform((d) => ({ ...d, status }));
+        form.transform((d) => ({
+            ...d,
+            status,
+            // agora: sem data (o servidor usa o momento actual) ou mantém a data original se já estava publicada
+            published_at: status === 'draft' ? '' : mode === 'schedule' ? d.published_at : wasLive ? d.published_at : '',
+        }));
         form.post(article ? routes.admin.newsItem(article.id) : routes.admin.news, { forceFormData: true, preserveScroll: true });
     };
 
-    const publishState = previewState('published', data.published_at);
-    const wasLive = article !== null && article.state !== 'draft';
-    const publishLabel = publishState === 'scheduled' ? 'Agendar publicação' : wasLive ? 'Guardar alterações' : 'Publicar agora';
+    const publishState = mode === 'schedule' ? previewState('published', data.published_at) : 'published';
+    const publishLabel = mode === 'schedule' ? 'Agendar publicação' : wasLive ? 'Guardar alterações' : 'Publicar agora';
 
     return (
         <form
@@ -74,17 +83,39 @@ export function ArticleForm({ article, categories }: { article: Article | null; 
                         <h2 className="font-sans text-sm font-extrabold tracking-widest text-muted uppercase">Publicação</h2>
                         {article && <StatusBadge state={article.state} />}
                     </div>
-                    <Field label="Data e hora de publicação" error={errors.published_at} hint="Deixe em branco para publicar de imediato. Uma data futura agenda a notícia.">
-                        {(id) => <TextInput id={id} type="datetime-local" value={data.published_at} invalid={!!errors.published_at} onChange={(e) => setData('published_at', e.target.value)} />}
-                    </Field>
-                    {publishState === 'scheduled' && (
+                    <div role="radiogroup" aria-label="Quando publicar" className="grid grid-cols-2 gap-2">
+                        {([
+                            ['now', 'Agora', Zap],
+                            ['schedule', 'Agendar', CalendarClock],
+                        ] as const).map(([value, label, Icon]) => (
+                            <button
+                                key={value}
+                                type="button"
+                                role="radio"
+                                aria-checked={mode === value}
+                                onClick={() => setMode(value)}
+                                className={cn('flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold transition', mode === value ? 'border-teal bg-teal text-white' : 'border-line bg-cream hover:border-teal')}
+                            >
+                                <Icon className="size-4" aria-hidden /> {label}
+                            </button>
+                        ))}
+                    </div>
+                    {mode === 'schedule' && (
+                        <Field label="Data e hora de publicação" error={errors.published_at} hint="A notícia fica visível ao público a partir desta data e hora.">
+                            {(id) => <TextInput id={id} type="datetime-local" value={data.published_at} invalid={!!errors.published_at} onChange={(e) => setData('published_at', e.target.value)} />}
+                        </Field>
+                    )}
+                    {mode === 'schedule' && publishState === 'scheduled' && (
                         <p className="flex items-start gap-2 rounded-xl bg-[#dcebf6] px-3 py-2 text-sm text-ocean">
                             <CalendarClock className="mt-0.5 size-4 shrink-0" aria-hidden /> Ficará visível ao público só nessa data.
                         </p>
                     )}
+                    {mode === 'schedule' && publishState === 'published' && data.published_at && (
+                        <p className="rounded-xl bg-[#fcebcb] px-3 py-2 text-sm text-[#8a5a0a]">Esta data já passou: a notícia será publicada de imediato.</p>
+                    )}
                     <Checkbox label="Destaque" hint="Mantém a notícia no topo das listas." checked={data.featured} onChange={(v) => setData('featured', v)} />
                     <div className="grid gap-2 pt-1">
-                        <Button type="submit" loading={processing} size="lg">
+                        <Button type="submit" loading={processing} size="lg" disabled={mode === 'schedule' && !data.published_at}>
                             <Send className="size-4" /> {publishLabel}
                         </Button>
                         <Button variant="outline" disabled={processing} onClick={() => save('draft')}>

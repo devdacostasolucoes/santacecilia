@@ -6,6 +6,7 @@ export const routes = {
     article: (slug: string) => `/noticias/${slug}`,
     login: '/entrar',
     logout: '/sair',
+    invitation: (token: string) => `/convite/${token}`,
     admin: {
         dashboard: '/admin',
         gallery: '/admin/galeria',
@@ -14,5 +15,9 @@ export const routes = {
         newsCreate: '/admin/noticias/criar',
         newsEdit: (id: number) => `/admin/noticias/${id}/editar`,
         newsItem: (id: number) => `/admin/noticias/${id}`,
+        users: '/admin/utilizadores',
+        user: (id: number) => `/admin/utilizadores/${id}`,
+        userInvite: (id: number) => `/admin/utilizadores/${id}/convite`,
+        account: '/admin/conta',
     },
 } as const;

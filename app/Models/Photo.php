@@ -30,7 +30,7 @@ class Photo extends Model
             'title' => $this->title,
             'description' => $this->description,
             'category' => $this->category,
-            'url' => Storage::disk('public')->url($this->path),
+            'url' => '/storage/'.ltrim($this->path, '/'),
             'published' => $this->published,
             'featured' => $this->featured,
             'created_at' => $this->created_at?->toIso8601String(),

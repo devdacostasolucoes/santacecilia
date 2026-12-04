@@ -25,7 +25,7 @@ class LoginController extends Controller
         ]);
 
         // Só entram os perfis previstos; o limitador de tentativas protege contra força bruta.
-        if (! Auth::attempt($credentials, $request->boolean('remember'))
+        if (! Auth::attempt($credentials + ['active' => true], $request->boolean('remember'))
             || ! in_array(Auth::user()->role, ['admin', 'comercial'], true)) {
             Auth::logout();
             throw ValidationException::withMessages(['email' => 'Estes dados não coincidem com os nossos registos.']);

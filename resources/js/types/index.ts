@@ -105,3 +105,23 @@ export interface AdminNewsFormProps {
     article: Article | null;
     categories: string[];
 }
+
+/** Utilizadores (só o perfil admin gere). status: activo | convite enviado e ainda não aceite | desactivado */
+export type UserStatus = 'active' | 'invited' | 'inactive';
+export interface ManagedUser {
+    id: number;
+    name: string;
+    email: string;
+    role: Role;
+    status: UserStatus;
+    invited_at: string | null;
+    is_self: boolean;
+}
+export interface AdminUsersProps {
+    users: ManagedUser[];
+}
+export interface AcceptInviteProps {
+    token: string;
+    name: string;
+    email: string;
+}

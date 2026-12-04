@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
                 continue;
             }
             $generated = $password ?: str()->random(14);
-            User::create(['name' => $name, 'email' => $email, 'role' => $role, 'password' => Hash::make($generated)]);
+            (new User())->forceFill(['name' => $name, 'email' => $email, 'role' => $role, 'active' => true, 'activated_at' => now(), 'password' => Hash::make($generated)])->save();
             $this->command?->info("{$role}: {$email} / ".($password ? '(a definida no .env)' : $generated));
         }
     }
