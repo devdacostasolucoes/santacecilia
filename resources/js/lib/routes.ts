@@ -1,6 +1,11 @@
 /** Todos os URLs do site num só lugar (têm de coincidir com routes/web.php). */
 export const routes = {
     home: '/',
+    specialties: '/especialidades',
+    about: '/sobre',
+    team: '/equipa',
+    training: '/formacao',
+    course: (slug: string) => `/formacao/${slug}`,
     gallery: '/galeria',
     news: '/noticias',
     article: (slug: string) => `/noticias/${slug}`,
@@ -15,6 +20,11 @@ export const routes = {
         newsCreate: '/admin/noticias/criar',
         newsEdit: (id: number) => `/admin/noticias/${id}/editar`,
         newsItem: (id: number) => `/admin/noticias/${id}`,
+        newsImage: '/admin/noticias/imagem',
+        courses: '/admin/formacao',
+        course: (id: number) => `/admin/formacao/${id}`,
+        team: '/admin/equipa',
+        teamMember: (id: number) => `/admin/equipa/${id}`,
         users: '/admin/utilizadores',
         user: (id: number) => `/admin/utilizadores/${id}`,
         userInvite: (id: number) => `/admin/utilizadores/${id}/convite`,

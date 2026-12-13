@@ -27,7 +27,7 @@ export function SiteHeader() {
                             key={item.href}
                             href={item.href}
                             aria-current={isActive(item.href) ? 'page' : undefined}
-                            className={cn('rounded-full px-4 py-2 text-[0.93rem] font-bold hover:bg-sand', isActive(item.href) && 'bg-mint text-teal-d')}
+                            className={cn('rounded-full px-3 py-2 text-[0.93rem] xl:px-4 font-bold hover:bg-sand', isActive(item.href) && 'bg-mint text-teal-d')}
                         >
                             {item.label}
                         </AppLink>

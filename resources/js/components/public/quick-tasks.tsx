@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck, Newspaper, Siren, Stethoscope, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarCheck, MapPin, Siren, Stethoscope, type LucideIcon } from 'lucide-react';
 import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
 import { cn } from '@/lib/cn';
@@ -16,8 +16,8 @@ interface Task {
 const tasks: Task[] = [
     { icon: CalendarCheck, title: 'Marcar consulta', text: 'Em menos de um minuto, com confirmação por WhatsApp.', href: '#marcar', tone: 'bg-mint text-teal' },
     { icon: Siren, title: 'Banco de Urgências', text: 'Atendimento para situações que não podem esperar.', href: clinic.phoneHref, tone: 'bg-[#f6dedb] text-danger' },
-    { icon: Stethoscope, title: 'Especialidades', text: '26 áreas, de Pediatria a Neurocirurgia.', href: '/#especialidades', tone: 'bg-[#dcebf6] text-ocean' },
-    { icon: Newspaper, title: 'Notícias e galeria', text: 'Novidades e fotografias da nossa clínica.', href: routes.news, tone: 'bg-[#fcebcb] text-[#8a5a0a]' },
+    { icon: Stethoscope, title: 'Especialidades', text: '26 áreas, de Pediatria a Neurocirurgia.', href: routes.specialties, tone: 'bg-[#dcebf6] text-ocean' },
+    { icon: MapPin, title: 'Contactos e morada', text: 'Telefone, WhatsApp e como chegar a Talatona.', href: '/#contactos', tone: 'bg-[#fcebcb] text-[#8a5a0a]' },
 ];
 
 /** Os quatro caminhos mais comuns, logo abaixo do topo (navegação por necessidade, não por departamento). */

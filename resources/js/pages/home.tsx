@@ -1,34 +1,28 @@
-import { AboutSection } from '@/components/public/about-section';
+import { AboutSummary } from '@/components/public/about-summary';
 import { BookingProvider } from '@/components/public/booking-context';
 import { ContactSection } from '@/components/public/contact-section';
-import { GallerySection } from '@/components/public/gallery-section';
 import { Hero } from '@/components/public/hero';
-import { NewsSection } from '@/components/public/news-section';
-import { PartnersSection } from '@/components/public/partners-section';
 import { QuickTasks } from '@/components/public/quick-tasks';
-import { SpecialtiesSection } from '@/components/public/specialties-section';
-import { SymptomGuide } from '@/components/public/symptom-guide';
-import { TeamSection } from '@/components/public/team-section';
+import { SpecialtiesSummary } from '@/components/public/specialties-summary';
+import { heroImage } from '@/lib/hero-image';
 import PublicLayout from '@/layouts/public-layout';
 import type { HomeProps } from '@/types';
 
-/** Landing page. As fotografias e as notícias vêm da área administrativa (HomeController). */
-export default function Home({ photos = [], news = [] }: HomeProps) {
-    const heroPhoto = photos.find((p) => p.featured) ?? photos[0];
-    const aboutPhoto = photos.find((p) => p.id !== heroPhoto?.id);
+/**
+ * Landing page: descobrir a clínica, marcar consulta e entrar em contacto.
+ * O detalhe está nas páginas próprias (especialidades, sobre nós, equipa, formação…).
+ */
+export default function Home({ heroPhoto }: HomeProps) {
+    // imagem fixa da clínica; só se não existir é que se usa a fotografia em destaque da galeria
+    const image = heroImage ?? heroPhoto?.url;
 
     return (
         <PublicLayout description="Clínica Santa Cecília, em Talatona (Luanda): 26 especialidades, Banco de Urgências e consulta externa. Marque a sua consulta online.">
             <BookingProvider>
-                <Hero photo={heroPhoto} />
+                <Hero image={image} />
                 <QuickTasks />
-                <SymptomGuide />
-                <SpecialtiesSection />
-                <AboutSection photo={aboutPhoto} />
-                <GallerySection photos={photos} />
-                <NewsSection articles={news} />
-                <TeamSection />
-                <PartnersSection />
+                <SpecialtiesSummary />
+                <AboutSummary />
                 <ContactSection />
             </BookingProvider>
         </PublicLayout>

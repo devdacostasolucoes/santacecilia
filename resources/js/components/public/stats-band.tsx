@@ -1,8 +1,8 @@
 import { stats, statsSource } from '@/lib/content';
 
-export function StatsBand() {
+export function StatsBand({ className = 'mt-16' }: { className?: string }) {
     return (
-        <div className="mt-16">
+        <div className={className}>
             <dl className="grid grid-cols-2 overflow-hidden rounded-3xl bg-forest text-white lg:grid-cols-4">
                 {stats.map((s) => (
                     <div key={s.label} className="flex flex-col-reverse border-white/15 px-6 py-8 text-center not-first:border-l max-lg:nth-[3]:border-l-0 max-lg:nth-[n+3]:border-t">

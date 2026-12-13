@@ -36,3 +36,6 @@ export function previewState(status: 'draft' | 'published', publishedAt: string)
     if (status === 'draft') return 'draft';
     return publishedAt && new Date(publishedAt).getTime() > Date.now() ? 'scheduled' : 'published';
 }
+
+/** Data sem hora (AAAA-MM-DD) por extenso, sem deslocações de fuso horário. */
+export const formatDay = (d: string | null | undefined): string => (d ? dateFmt.format(new Date(d.length === 10 ? `${d}T12:00:00` : d)) : '—');

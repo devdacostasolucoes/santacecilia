@@ -96,7 +96,8 @@ class ArticleController extends Controller
             'status' => $status,
             'featured' => $request->boolean('featured'),
             // vazio = publicar já; datetime-local chega na hora local (APP_TIMEZONE=Africa/Luanda)
-            'published_at' => $status === 'draft' ? null : (($v['published_at'] ?? null) ?: ($article?->published_at ?? now())),
+            // publish_now = agora; senão a data escolhida; senão mantém a existente; senão agora
+            'published_at' => $status === 'draft' ? null : ($request->boolean('publish_now') ? now() : (($v['published_at'] ?? null) ?: ($article?->published_at ?? now()))),
         ];
 
         if ($request->hasFile('cover')) {

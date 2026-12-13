@@ -71,8 +71,8 @@ export interface Paginated<T> {
 
 /* Props de cada página */
 export interface HomeProps {
-    photos?: Photo[];
-    news?: ArticleSummary[];
+    /** Foto de destaque da galeria: só usada se não existir a imagem fixa do topo (resources/images/hero.jpg). */
+    heroPhoto?: Photo | null;
 }
 export interface GalleryPageProps {
     photos: Photo[];
@@ -124,4 +124,67 @@ export interface AcceptInviteProps {
     token: string;
     name: string;
     email: string;
+}
+
+/** Equipa (gerida em Admin → Equipa) */
+export interface TeamMember {
+    id: number;
+    slug: string;
+    name: string;
+    /** Dr., Dra., Enf.… (opcional) */
+    title: string | null;
+    /** Cargo ou especialidade */
+    role: string;
+    /** Direcção, Corpo clínico… agrupa os cartões na página */
+    department: string;
+    photo_url: string | null;
+    summary: string | null;
+    bio: string | null;
+    experience: string | null;
+    education: string | null;
+    cv_url: string | null;
+    sort_order: number;
+    published: boolean;
+}
+export interface TeamPageProps {
+    members: TeamMember[];
+}
+export interface AdminTeamProps {
+    members: TeamMember[];
+    departments: string[];
+}
+
+/** Centro de formação (gerido em Admin → Formação) */
+export type CourseMode = 'Presencial' | 'Online' | 'Híbrido';
+export interface Course {
+    id: number;
+    slug: string;
+    title: string;
+    summary: string | null;
+    description: string | null;
+    category: string | null;
+    mode: CourseMode;
+    duration: string | null;
+    /** AAAA-MM-DD */
+    starts_on: string | null;
+    schedule: string | null;
+    price: string | null;
+    seats: number | null;
+    audience: string | null;
+    cover_url: string | null;
+    registration_open: boolean;
+    published: boolean;
+    sort_order: number;
+}
+export interface TrainingIndexProps {
+    courses: Course[];
+    categories: string[];
+}
+export interface TrainingShowProps {
+    course: Course;
+    related: Course[];
+}
+export interface AdminCoursesProps {
+    courses: Course[];
+    categories: string[];
 }

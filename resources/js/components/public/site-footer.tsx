@@ -2,19 +2,32 @@ import { Lock, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { AppLink } from '@/components/ui/app-link';
 import { Container } from '@/components/ui/container';
-import { clinic, nav } from '@/lib/site';
+import { partners } from '@/lib/images';
 import { routes } from '@/lib/routes';
+import { clinic } from '@/lib/site';
 
 export function SiteFooter() {
     return (
         <footer className="bg-[#072926] pt-14 pb-28 text-[0.92rem] text-[#a9c7c2] sm:pb-10">
             <Container>
-                <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+                <div className="grid gap-10 md:grid-cols-[1fr_1.3fr_1fr]">
                     <div>
                         <span className="inline-block rounded-2xl bg-white px-4 py-2">
                             <Logo className="h-12" />
                         </span>
                         <p className="mt-4 max-w-sm">{clinic.tagline} Cuidados de saúde de alta qualidade, com profissionalismo, empatia e tecnologia.</p>
+                    </div>
+
+                    <div>
+                        <h2 className="font-sans text-sm font-bold tracking-widest text-white uppercase">Parceiros e seguradoras</h2>
+                        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-3 xl:grid-cols-4">
+                            {partners.map((p) => (
+                                <li key={p.name} className="grid h-14 place-items-center rounded-xl bg-white p-2">
+                                    <img src={p.logo} alt={p.name} loading="lazy" className="max-h-10 w-auto max-w-full object-contain" />
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-3 text-xs">Confirme a sua cobertura pelo WhatsApp antes da consulta.</p>
                     </div>
 
                     <div>
@@ -30,19 +43,6 @@ export function SiteFooter() {
                                     {clinic.phone}
                                 </a>
                             </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 className="font-sans text-sm font-bold tracking-widest text-white uppercase">Navegação</h2>
-                        <ul className="mt-4 space-y-2">
-                            {nav.map((n) => (
-                                <li key={n.href}>
-                                    <AppLink href={n.href} className="hover:text-white">
-                                        {n.label}
-                                    </AppLink>
-                                </li>
-                            ))}
                         </ul>
                     </div>
                 </div>

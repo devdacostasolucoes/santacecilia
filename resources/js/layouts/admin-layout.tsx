@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ExternalLink, Images, LayoutDashboard, LogOut, Menu, Newspaper, UserCog, Users, X, type LucideIcon } from 'lucide-react';
+import { ExternalLink, GraduationCap, Images, LayoutDashboard, LogOut, Menu, Newspaper, UserCog, UserRound, Users, X, type LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { FlashMessage } from '@/components/admin/flash-message';
 import { Logo } from '@/components/brand/logo';
@@ -13,6 +13,8 @@ const items: Array<{ label: string; href: string; icon: LucideIcon; exact?: bool
     { label: 'Painel', href: routes.admin.dashboard, icon: LayoutDashboard, exact: true },
     { label: 'Galeria', href: routes.admin.gallery, icon: Images },
     { label: 'Notícias', href: routes.admin.news, icon: Newspaper },
+    { label: 'Formação', href: routes.admin.courses, icon: GraduationCap },
+    { label: 'Equipa', href: routes.admin.team, icon: UserRound },
     { label: 'Utilizadores', href: routes.admin.users, icon: Users, adminOnly: true },
 ];
 

@@ -2,8 +2,7 @@ import { Check, MessageCircle, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 import { clinic, waLink } from '@/lib/site';
-import type { Photo } from '@/types';
-import { BookingWidget } from './booking-widget';
+import { BookingModal } from './booking-modal';
 
 const points = ['26 especialidades num só lugar', 'Banco de Urgências e consulta externa', 'Utentes particulares e com seguro'];
 
@@ -15,16 +14,18 @@ function PulseLine() {
     );
 }
 
-export function Hero({ photo }: { photo?: Photo }) {
+/** `image`: fotografia fixa da clínica (ou, na falta dela, uma da galeria). */
+export function Hero({ image }: { image?: string | null }) {
     return (
         <section className="relative isolate overflow-hidden bg-forest pt-14 pb-44 text-white sm:pt-20">
-            {photo && <img src={photo.url} alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover opacity-30" />}
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_85%_10%,#15605a_0%,transparent_60%),radial-gradient(700px_400px_at_0%_100%,#0d4a45_0%,transparent_60%)]" />
-            {photo && <div aria-hidden className="absolute inset-0 -z-10 bg-forest/70" />}
+            {image && <img src={image} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />}
+            {!image && <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(900px_500px_at_85%_10%,#15605a_0%,transparent_60%),radial-gradient(700px_400px_at_0%_100%,#0d4a45_0%,transparent_60%)]" />}
+            {/* véu leve: só o suficiente para o texto continuar legível, deixando ver a fotografia */}
+            {image && <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-forest/85 via-forest/45 to-forest/10 max-lg:from-forest/75 max-lg:via-forest/55 max-lg:to-forest/40" />}
             <PulseLine />
 
-            <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-                <div>
+            <Container>
+                <div className="max-w-2xl">
                     <p className="text-xs font-extrabold tracking-[0.2em] text-sun uppercase">Clínica Santa Cecília · Talatona, Luanda</p>
                     <h1 className="mt-4 mb-5 text-[2.6rem] leading-[1.05] font-bold sm:text-6xl">
                         Saúde com <em className="text-sun">ritmo</em> humano.
@@ -41,6 +42,7 @@ export function Hero({ photo }: { photo?: Photo }) {
                         ))}
                     </ul>
                     <div className="flex flex-wrap gap-3">
+                        <BookingModal />
                         <Button variant="wa" size="lg" href={waLink('Olá! Gostaria de falar com a Clínica Santa Cecília.')}>
                             <MessageCircle className="size-5" /> Falar no WhatsApp
                         </Button>
@@ -49,8 +51,6 @@ export function Hero({ photo }: { photo?: Photo }) {
                         </Button>
                     </div>
                 </div>
-
-                <BookingWidget />
             </Container>
         </section>
     );

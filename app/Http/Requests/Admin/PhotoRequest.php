@@ -33,6 +33,7 @@ class PhotoRequest extends FormRequest
             'title.required' => 'Indique um título.',
             'category.required' => 'Escolha ou escreva uma categoria.',
             'image.required' => 'Escolha uma imagem.',
+            'image.uploaded' => 'Não foi possível enviar a imagem. Provavelmente é maior do que o limite do servidor (ver upload_max_filesize no php.ini).',
             'image.image' => 'O ficheiro tem de ser uma imagem.',
             'image.mimes' => 'Use JPG, PNG ou WebP.',
             'image.max' => 'A imagem não pode ter mais de 5 MB.',
