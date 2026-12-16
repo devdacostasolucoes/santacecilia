@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ExternalLink, GraduationCap, Images, LayoutDashboard, LogOut, Menu, Newspaper, UserCog, UserRound, Users, X, type LucideIcon } from 'lucide-react';
+import { ExternalLink, GraduationCap, HeartHandshake, Images, Inbox, LayoutDashboard, LogOut, Menu, MessageSquare, Newspaper, UserCheck, UserCog, UserRound, Users, X, type LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { FlashMessage } from '@/components/admin/flash-message';
 import { Logo } from '@/components/brand/logo';
@@ -9,12 +9,17 @@ import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { SharedProps } from '@/types';
 
-const items: Array<{ label: string; href: string; icon: LucideIcon; exact?: boolean; adminOnly?: boolean }> = [
+type Pending = NonNullable<SharedProps['pending']>;
+const items: Array<{ label: string; href: string; icon: LucideIcon; exact?: boolean; adminOnly?: boolean; badge?: keyof Pending }> = [
     { label: 'Painel', href: routes.admin.dashboard, icon: LayoutDashboard, exact: true },
     { label: 'Galeria', href: routes.admin.gallery, icon: Images },
     { label: 'Notícias', href: routes.admin.news, icon: Newspaper },
     { label: 'Formação', href: routes.admin.courses, icon: GraduationCap },
     { label: 'Equipa', href: routes.admin.team, icon: UserRound },
+    { label: 'Inscrições', href: routes.admin.registrations, icon: UserCheck, badge: 'registrations' },
+    { label: 'Comentários', href: routes.admin.comments, icon: MessageSquare, badge: 'comments' },
+    { label: 'Testemunhos', href: routes.admin.testimonials, icon: HeartHandshake, badge: 'testimonials' },
+    { label: 'Reclamações', href: routes.admin.feedback, icon: Inbox, adminOnly: true, badge: 'feedback' },
     { label: 'Utilizadores', href: routes.admin.users, icon: Users, adminOnly: true },
 ];
 
@@ -41,6 +46,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                         className={cn('flex items-center gap-3 rounded-xl px-4 py-3 font-bold transition', isActive(item) ? 'bg-white text-forest' : 'text-white/80 hover:bg-white/10')}
                     >
                         <item.icon className="size-5" aria-hidden /> {item.label}
+                        {item.badge && (props.pending?.[item.badge] ?? 0) > 0 && (
+                            <span className="ml-auto grid min-w-6 place-items-center rounded-full bg-sun px-1.5 text-xs font-extrabold text-forest" title="Por tratar">
+                                {props.pending![item.badge]}
+                            </span>
+                        )}
                     </AppLink>
                 ))}
                 <a href={routes.home} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-3 rounded-xl px-4 py-3 font-bold text-white/60 hover:bg-white/10 hover:text-white">

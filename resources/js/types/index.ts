@@ -16,6 +16,8 @@ export interface AuthUser {
 export interface SharedProps extends Record<string, unknown> {
     auth: { user: AuthUser | null };
     flash: { success?: string | null; error?: string | null };
+    /** Pendentes de atenção na área reservada (null no site público). */
+    pending?: { comments: number; testimonials: number; registrations: number; feedback: number } | null;
 }
 
 /** draft = rascunho · scheduled = publicada com data futura · published = visível ao público */
@@ -181,10 +183,71 @@ export interface TrainingIndexProps {
     categories: string[];
 }
 export interface TrainingShowProps {
+    seats_left?: number | null;
+    testimonials?: Testimonial[];
     course: Course;
     related: Course[];
 }
 export interface AdminCoursesProps {
     courses: Course[];
     categories: string[];
+}
+
+
+/* ── Interacção do público ─────────────────────────────────────────────── */
+export type CommentTarget = 'noticia' | 'foto' | 'formacao';
+export type ModerationStatus = 'pending' | 'approved' | 'rejected';
+export interface PublicComment {
+    id: number;
+    author: string;
+    body: string;
+    created_at: string;
+}
+export interface AdminComment extends PublicComment {
+    status: ModerationStatus;
+    target: { label: string; title: string; url: string } | null;
+}
+export interface Testimonial {
+    id: number;
+    name: string;
+    context: string | null;
+    body: string;
+    rating: number | null;
+    featured: boolean;
+    created_at: string;
+}
+export interface AdminTestimonial extends Testimonial {
+    status: ModerationStatus;
+    course_title: string | null;
+}
+export interface CommunityProps {
+    testimonials: Testimonial[];
+    courses: Array<{ id: number; title: string }>;
+}
+export type RegistrationStatus = 'new' | 'contacted' | 'confirmed' | 'cancelled';
+export interface Registration {
+    id: number;
+    course_id: number;
+    course_title: string;
+    name: string;
+    phone: string;
+    email: string | null;
+    notes: string | null;
+    waitlist: boolean;
+    status: RegistrationStatus;
+    created_at: string;
+}
+export type FeedbackType = 'reclamacao' | 'sugestao' | 'elogio';
+export type FeedbackStatus = 'new' | 'in_progress' | 'resolved';
+export interface FeedbackMessage {
+    id: number;
+    reference: string;
+    type: FeedbackType;
+    name: string | null;
+    contact: string | null;
+    subject: string;
+    message: string;
+    status: FeedbackStatus;
+    admin_notes: string | null;
+    created_at: string;
 }

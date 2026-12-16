@@ -1,6 +1,10 @@
 import { ArrowLeft, CalendarDays, Clock, Coins, MessageCircle, MonitorPlay, Target, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CourseCard } from '@/components/public/course-card';
+import { CommentSection } from '@/components/public/comment-section';
+import { RegistrationForm } from '@/components/public/registration-form';
+import { TestimonialCard } from '@/components/public/testimonial-card';
+import { TestimonialForm } from '@/components/public/testimonial-form';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -26,7 +30,8 @@ function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: stri
     );
 }
 
-export default function TrainingShow({ course, related = [] }: TrainingShowProps) {
+export default function TrainingShow({ course, related = [], seats_left = null, testimonials = [] }: TrainingShowProps) {
+    const full = seats_left !== null && seats_left <= 0;
     const enrol = waLink(`Olá! Gostaria de me inscrever na formação «${course.title}»${course.starts_on ? ` (início a ${formatDay(course.starts_on)})` : ''}.`);
 
     return (
@@ -91,20 +96,47 @@ export default function TrainingShow({ course, related = [] }: TrainingShowProps
                             </div>
                         )}
 
-                        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
-                            {course.registration_open ? (
-                                <Button variant="wa" size="lg" href={enrol}>
-                                    <MessageCircle className="size-5" /> Inscrever-me pelo WhatsApp
-                                </Button>
-                            ) : (
-                                <>
-                                    <p className="font-bold text-muted">As inscrições estão fechadas.</p>
-                                    <Button variant="outline" href={waLink(`Olá! Gostaria de ser avisado(a) da próxima turma de «${course.title}».`)}>
-                                        Avisem-me da próxima turma
-                                    </Button>
-                                </>
-                            )}
+                        <div id="inscricao" className="mt-10 border-t border-line pt-8">
+                            <h2 className="text-2xl font-bold">{course.registration_open && !full ? 'Inscreva-se' : 'Fique a saber da próxima turma'}</h2>
+                            {course.registration_open && seats_left !== null && seats_left > 0 && <p className="mt-1 font-bold text-teal">{seats_left === 1 ? 'Resta 1 vaga' : `Restam ${seats_left} vagas`}</p>}
+                            {full && course.registration_open && <p className="mt-1 text-muted">A turma está cheia. Deixe os seus dados e avisamos se abrir uma vaga ou nova turma.</p>}
+                            {!course.registration_open && <p className="mt-1 text-muted">As inscrições estão fechadas neste momento.</p>}
+                            <div className="mt-5 rounded-2xl bg-cream p-5 sm:p-6">
+                                <RegistrationForm course={course} full={full} />
+                            </div>
+                            <p className="mt-4 text-sm text-muted">
+                                Prefere falar connosco?{' '}
+                                <a className="font-bold text-teal underline" href={enrol}>
+                                    Escreva no WhatsApp
+                                </a>
+                                .
+                            </p>
                         </div>
+                    </div>
+
+                    <div className="mt-8 rounded-3xl bg-white p-6 sm:p-10">
+                        <h2 className="text-2xl font-bold">Testemunhos de formandos</h2>
+                        {testimonials.length > 0 ? (
+                            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+                                {testimonials.map((t) => (
+                                    <li key={t.id}>
+                                        <TestimonialCard t={t} />
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="mt-2 text-muted">Ainda não há testemunhos desta formação.</p>
+                        )}
+                        <details className="mt-6 rounded-2xl border border-line bg-cream p-5">
+                            <summary className="cursor-pointer font-bold text-teal">Já fez esta formação? Partilhe o seu testemunho</summary>
+                            <div className="mt-5">
+                                <TestimonialForm courseId={course.id} contextPlaceholder="Ex.: Enfermeira, Formando" />
+                            </div>
+                        </details>
+                    </div>
+
+                    <div className="mt-8 rounded-3xl bg-white p-6 sm:p-10">
+                        <CommentSection type="formacao" id={course.id} />
                     </div>
                 </Container>
             </article>

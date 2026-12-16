@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Testimonial;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,6 +29,8 @@ class TrainingController extends Controller
 
         return Inertia::render('training/show', [
             'course' => $course->toFront(),
+            'seats_left' => $course->seatsLeft(),
+            'testimonials' => Testimonial::approved()->where('course_id', $course->id)->latest()->limit(20)->get()->map->toPublic()->values(),
             'related' => $related->map->toFront()->values(),
         ]);
     }

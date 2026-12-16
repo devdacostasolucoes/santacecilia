@@ -21,7 +21,6 @@ export const clinic = {
 export const waLink = (text: string): string => `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-    { label: 'Início', href: '/' },
     { label: 'Especialidades', href: '/especialidades' },
     { label: 'Sobre nós', href: '/sobre' },
     { label: 'Equipa', href: '/equipa' },

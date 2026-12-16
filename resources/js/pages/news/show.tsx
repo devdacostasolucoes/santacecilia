@@ -1,4 +1,5 @@
 import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { CommentSection } from '@/components/public/comment-section';
 import { NewsCard } from '@/components/public/news-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,9 @@ export default function NewsShow({ article, related }: NewsShowProps) {
                                 <MessageCircle className="size-4" /> WhatsApp
                             </Button>
                         </div>
+                    </div>
+                    <div className="mt-8 rounded-3xl bg-white p-6 sm:p-10">
+                        <CommentSection type="noticia" id={article.id} />
                     </div>
                 </Container>
             </article>

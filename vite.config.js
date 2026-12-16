@@ -17,4 +17,10 @@ export default defineConfig({
             ignored: ['**/storage/framework/views/**'],
         },
     },
+     server: {
+        host: '0.0.0.0',
+        hmr: {
+            host: '192.168.1.93',
+        },
+    },
 });

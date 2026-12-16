@@ -26,6 +26,21 @@ class Course extends Model
         ];
     }
 
+    public function registrations()
+    {
+        return $this->hasMany(CourseRegistration::class);
+    }
+
+    /** Vagas por preencher (null = sem limite). Só conta inscrições não canceladas nem em lista de espera. */
+    public function seatsLeft(): ?int
+    {
+        if ($this->seats === null) {
+            return null;
+        }
+
+        return max(0, $this->seats - $this->registrations()->where('waitlist', false)->where('status', '!=', 'cancelled')->count());
+    }
+
     public function scopePublished(Builder $q): Builder
     {
         return $q->where('published', true);

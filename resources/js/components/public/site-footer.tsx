@@ -44,6 +44,18 @@ export function SiteFooter() {
                                 </a>
                             </li>
                         </ul>
+                        <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 font-bold">
+                            <li>
+                                <AppLink href={routes.community} className="hover:text-white">
+                                    Comunidade e testemunhos
+                                </AppLink>
+                            </li>
+                            <li>
+                                <AppLink href={routes.feedback} className="hover:text-white">
+                                    Reclamações e sugestões
+                                </AppLink>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 

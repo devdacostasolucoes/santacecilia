@@ -55,3 +55,4 @@ export function Hero({ image }: { image?: string | null }) {
         </section>
     );
 }
+    

@@ -3,13 +3,21 @@
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ArticleImageController;
+use App\Http\Controllers\Admin\CommentModerationController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FeedbackInboxController;
 use App\Http\Controllers\Admin\PhotoController;
+use App\Http\Controllers\Admin\RegistrationController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\TestimonialModerationController;
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CommunityController;
+use App\Http\Controllers\CourseRegistrationController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
@@ -28,6 +36,19 @@ Route::get('/formacao/{slug}', [TrainingController::class, 'show'])->name('train
 Route::get('/galeria', GalleryController::class)->name('gallery');
 Route::get('/noticias', [NewsController::class, 'index'])->name('news');
 Route::get('/noticias/{slug}', [NewsController::class, 'show'])->name('news.show');
+
+/* Interacção do público: comunidade, reclamações/sugestões, comentários, inscrições (tudo moderado) */
+Route::get('/comunidade', [CommunityController::class, 'index'])->name('community');
+Route::get('/reclamacoes-e-sugestoes', [FeedbackController::class, 'show'])->name('feedback');
+Route::prefix('api')->group(function () {
+    Route::get('comentarios/{type}/{id}', [CommentController::class, 'index'])->whereNumber('id');
+    Route::middleware('throttle:6,10')->group(function () {
+        Route::post('comentarios/{type}/{id}', [CommentController::class, 'store'])->whereNumber('id');
+        Route::post('testemunhos', [CommunityController::class, 'store']);
+        Route::post('feedback', [FeedbackController::class, 'store']);
+        Route::post('inscricoes/{course}', [CourseRegistrationController::class, 'store'])->whereNumber('course');
+    });
+});
 
 /* Autenticação */
 Route::middleware('guest')->group(function () {
@@ -66,11 +87,28 @@ Route::middleware(['auth', 'role:admin,comercial'])->prefix('admin')->name('admi
     Route::put('equipa/{member}', [TeamMemberController::class, 'update']);
     Route::delete('equipa/{member}', [TeamMemberController::class, 'destroy']);
 
+    Route::get('comentarios', [CommentModerationController::class, 'index'])->name('comments');
+    Route::put('comentarios/{comment}', [CommentModerationController::class, 'update']);
+    Route::delete('comentarios/{comment}', [CommentModerationController::class, 'destroy']);
+
+    Route::get('testemunhos', [TestimonialModerationController::class, 'index'])->name('testimonials');
+    Route::put('testemunhos/{testimonial}', [TestimonialModerationController::class, 'update']);
+    Route::delete('testemunhos/{testimonial}', [TestimonialModerationController::class, 'destroy']);
+
+    Route::get('inscricoes', [RegistrationController::class, 'index'])->name('registrations');
+    Route::get('inscricoes/exportar', [RegistrationController::class, 'export']);
+    Route::put('inscricoes/{registration}', [RegistrationController::class, 'update']);
+    Route::delete('inscricoes/{registration}', [RegistrationController::class, 'destroy']);
+
     Route::get('conta', [AccountController::class, 'show'])->name('account');
     Route::put('conta', [AccountController::class, 'update']);
 
     // Só administradores
     Route::middleware('role:admin')->group(function () {
+        Route::get('reclamacoes', [FeedbackInboxController::class, 'index'])->name('feedback');
+        Route::put('reclamacoes/{message}', [FeedbackInboxController::class, 'update']);
+        Route::delete('reclamacoes/{message}', [FeedbackInboxController::class, 'destroy']);
+
         Route::get('utilizadores', [UserController::class, 'index'])->name('users');
         Route::post('utilizadores', [UserController::class, 'store']);
         Route::put('utilizadores/{user}', [UserController::class, 'update']);
